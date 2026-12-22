@@ -1,0 +1,93 @@
+:root {
+    --ink: #142a20;
+    --ink-muted: #64746b;
+    --brand-deep: #163d2c;
+    --paper: #f7f8f5;
+    --line: rgba(20, 42, 32, 0.12);
+    --ok: #27b27a;
+    --minor: #e8b93a;
+    --partial: #ef8a34;
+    --major: #d14343;
+    --none: #dfe4e0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+    color: var(--ink);
+    background: var(--paper);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.muted { color: var(--ink-muted); font-size: 0.85rem; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; border-radius: 6px; }
+
+.header,
+.row,
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.brand { display: flex; align-items: center; gap: 0.7rem; }
+.brand img { border-radius: 22%; }
+h1 { color: var(--brand-deep); font-size: 1.15rem; }
+h2 { font-size: 1rem; }
+
+.back { flex-shrink: 0; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 0.85rem; }
+.back:hover { border-color: var(--ink); }
+
+.banner { --state: var(--ink-muted); display: flex; gap: 0.8rem; margin-top: 1.75rem; padding: 1.1rem 1.25rem; border-radius: 12px; background: color-mix(in srgb, var(--state) 14%, #fff); }
+.banner[data-state="up"] { --state: var(--ok); }
+.banner[data-state="unstable"] { --state: var(--partial); }
+.banner[data-state="down"] { --state: var(--major); }
+.dot { flex-shrink: 0; width: 12px; height: 12px; margin-top: 0.42rem; border-radius: 50%; background: var(--state); }
+.banner-title { font-weight: 600; }
+.banner-detail { min-height: 1.4rem; font-size: 0.87rem; }
+
+.panel { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.panel-head { min-height: 3.2rem; padding: 0.5rem 1.25rem; border-bottom: 1px solid var(--line); }
+.panel-body { padding: 1.1rem 1.25rem 1.25rem; }
+
+[data-level="ok"] { --level: var(--ok); }
+[data-level="minor"] { --level: var(--minor); }
+[data-level="partial"] { --level: var(--partial); }
+[data-level="major"] { --level: var(--major); }
+[data-level="none"] { --level: var(--none); }
+
+.bars { display: flex; gap: 2px; height: 34px; margin: 0.7rem 0 0.35rem; }
+.bars span { flex: 1 1 0; min-width: 0; border-radius: 2px; background: var(--level); }
+.bars span.active { filter: brightness(0.8); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.8rem; }
+.legend li::before { display: inline-block; width: 9px; height: 9px; margin-right: 0.4rem; border-radius: 2px; background: var(--level); content: ''; }
+
+.month { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+.month span { min-width: 6.5rem; text-align: center; }
+.month button { width: 2.2rem; height: 2.2rem; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.month button:hover:enabled { background: var(--paper); }
+.month button:disabled { opacity: 0.25; cursor: default; }
+
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 0.35rem; text-align: center; font-size: 0.87rem; }
+.calendar span { justify-self: center; width: 2.1rem; height: 2.1rem; border: 2px solid transparent; border-radius: 50%; line-height: calc(2.1rem - 4px); }
+.calendar .weekday,
+.calendar .idle { color: var(--ink-muted); }
+.calendar .incident { border-color: var(--major); font-weight: 600; }
+.calendar .today { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+
+.incidents { margin-top: 1rem; border-top: 1px solid var(--line); }
+.incidents li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-size: 0.87rem; }
+.incidents li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+footer { margin-top: 1.5rem; text-align: center; }
+
+.tooltip { position: fixed; z-index: 10; padding: 0.5rem 0.75rem; border-radius: 8px; color: #fff; background: var(--brand-deep); font-size: 0.8rem; white-space: pre-line; pointer-events: none; }
+
+@media (max-width: 520px) {
+    body { padding: 1.5rem 1rem; }
+    .bars { gap: 1px; }
+}
