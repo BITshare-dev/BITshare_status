@@ -114,13 +114,8 @@ function renderCalendar() {
         item.append(range, duration);
         return item;
     });
-    if (!items.length) {
-        const item = document.createElement('li');
-        const hasData = records.days.some((d) => d.day.startsWith(month));
-        item.textContent = hasData ? '本月没有故障记录' : '本月没有监测数据';
-        items.push(item);
-    }
     $('incidents').replaceChildren(...items);
+    $('incidents').hidden = !items.length;
 
     $('monthLabel').textContent = `${year} 年 ${mon} 月`;
     $('prevMonth').disabled = month <= (records.days[0]?.day ?? records.today).slice(0, 7);

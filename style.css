@@ -13,6 +13,8 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+[hidden] { display: none !important; }
+
 body {
     max-width: 760px;
     margin: 0 auto;
@@ -82,8 +84,6 @@ h2 { font-size: 1rem; }
 .incidents { margin-top: 1rem; border-top: 1px solid var(--line); }
 .incidents li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-size: 0.87rem; }
 .incidents li:last-child { padding-bottom: 0; border-bottom: 0; }
-
-footer { margin-top: 1.5rem; text-align: center; }
 
 .tooltip { position: fixed; z-index: 10; padding: 0.5rem 0.75rem; border-radius: 8px; color: #fff; background: var(--brand-deep); font-size: 0.8rem; white-space: pre-line; pointer-events: none; }
 
